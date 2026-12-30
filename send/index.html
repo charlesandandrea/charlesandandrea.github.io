@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Send our Save the Date</title>
+<style>
+  * { box-sizing: border-box; }
+  body { max-width: 440px; margin: 0 auto; padding: 24px 16px 40px; background: #f3ebe3; color: #3a2b28; font: 17px/1.45 system-ui, sans-serif; }
+  h1 { margin: 0 0 16px; font: 600 27px/1.2 Georgia, serif; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .grid img { display: block; width: 100%; height: auto; }
+  #caption { margin: 16px 0 0; padding: 14px 16px; border-radius: 12px; background: #fff; white-space: pre-line; overflow-wrap: anywhere; font-size: 16px; }
+  button { display: block; width: 100%; min-height: 52px; margin-top: 12px; border: 1.5px solid #3a2b28; border-radius: 12px; background: #3a2b28; color: #fff; font: 600 17px system-ui, sans-serif; }
+  button.alt { background: transparent; color: #3a2b28; }
+  #note { min-height: 1.45em; margin: 12px 0 0; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<h1>Send our Save the Date</h1>
+<div class="grid">
+  <img src="1-SAVE.jpg?v=2" width="1200" height="1200" alt="Save">
+  <img src="2-THE.jpg?v=2" width="1200" height="1200" alt="The">
+  <img src="3-DATE.jpg?v=2" width="1200" height="1200" alt="Date">
+  <img src="4-22-05-27.jpg?v=2" width="1200" height="1200" alt="22.05.27">
+</div>
+<p id="caption">Four photos, two happy hearts, and one date we can't wait to share with you.
+
+We're getting married! The day won't be complete without the people we love, so please mark your calendar. It would be our honor to have you there.
+
+With love, from the two of us 🤍
+
+View our Save the Date:
+https://charlesandandrea.github.io</p>
+<button id="copy">1. Copy the caption</button>
+<button id="four">2. Share the four photos</button>
+<button id="one" class="alt">Or share it as one photo</button>
+<p id="note">Choose Messenger, paste the caption, then pick your guests. The caption also works on its own: its link shows all four panels.</p>
+<script>
+  const $ = id => document.getElementById(id), note = t => { $('note').innerHTML = t; };
+  const load = list => Promise.all(list.map(async ([url, name]) => new File([await (await fetch(url)).blob()], name, { type: 'image/jpeg' })));
+  const sets = {
+    four: ['1-SAVE.jpg', '2-THE.jpg', '3-DATE.jpg', '4-22-05-27.jpg'].map(n => [n + '?v=2', n]),
+    one: [['../save-the-date.jpg', 'Save-the-Date.jpg']]
+  };
+  // Photos load up front: iPhones only open the share sheet straight after a tap.
+  const ready = {};
+  for (const k in sets) {
+    load(sets[k]).then(f => { ready[k] = f; });
+    $(k).onclick = async () => {
+      const files = ready[k];
+      if (!files) return note('The photos are still loading. Try again in a moment.');
+      if (!navigator.canShare || !navigator.canShare({ files }))
+        return note('This browser can\'t share photos. Open this page in Safari on your iPhone, or save them here: ' + sets[k].map(([u, n]) => `<a href="${u}" download="${n}">${n}</a>`).join(', '));
+      try { await navigator.share({ files }); } catch (e) { if (e.name !== 'AbortError') note('Sharing didn\'t open. Please try again.'); }
+    };
+  }
+  $('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText($('caption').textContent); $('copy').textContent = 'Caption copied'; }
+    catch { note('Press and hold the caption to copy it.'); }
+  };
+</script>
+</body>
+</html>

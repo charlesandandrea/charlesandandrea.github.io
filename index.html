@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Charles &amp; Andrea | Save the Date: 22 May 2027</title>
+<meta name="description" content="Please keep this day free to celebrate with us.">
+<meta name="theme-color" content="#3b2d28">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://charlesandandrea.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://charlesandandrea.github.io/">
+<meta property="og:title" content="Charles &amp; Andrea | Save the Date: 22 May 2027">
+<meta property="og:description" content="Please keep this day free to celebrate with us.">
+<meta property="og:image" content="https://charlesandandrea.github.io/save-the-date-four.jpg">
+<meta property="og:image:secure_url" content="https://charlesandandrea.github.io/save-the-date-four.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four photo-booth pictures of a couple holding hand-lettered signs that read: Save the Date, 22.05.27">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  /* Four photos, 2 x 2, always touching both sides of the screen. */
+  html, body { margin: 0; background: #3b2d28; }
+  body { display: grid; align-items: center; min-height: 100vh; min-height: 100svh; }
+  main { display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); width: 100%; aspect-ratio: 4 / 5; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; } /* trims the backdrop, never stretches */
+  .the { object-position: 50% 0; }
+  .date { object-position: 38% 92%; }
+  /* Tablets and computers: fill the whole window. */
+  @media (min-aspect-ratio: 4/5) { main { aspect-ratio: auto; height: 100vh; height: max(100svh, 50vw); } }
+  @media (min-aspect-ratio: 3/2) { main { grid-template-rows: minmax(0, 46fr) minmax(0, 54fr); } }
+</style>
+</head>
+<body>
+<main>
+  <img src="photos/1-save-1300.jpg" srcset="photos/1-save-1300.jpg 1300w, photos/1-save-1900.jpg 1900w" sizes="(max-aspect-ratio: 4/5) 94vw, max(50vw, 82vh)" alt="Save">
+  <img class="the" src="photos/2-the-1300.jpg" srcset="photos/2-the-1300.jpg 1300w, photos/2-the-1900.jpg 1900w" sizes="(max-aspect-ratio: 4/5) 94vw, max(50vw, 82vh)" alt="the">
+  <img class="date" src="photos/3-date-1300.jpg" srcset="photos/3-date-1300.jpg 1300w, photos/3-date-1900.jpg 1900w" sizes="(max-aspect-ratio: 4/5) 94vw, max(50vw, 82vh)" alt="Date">
+  <img src="photos/4-22-05-27-1300.jpg" srcset="photos/4-22-05-27-1300.jpg 1300w, photos/4-22-05-27-1900.jpg 1900w" sizes="(max-aspect-ratio: 4/5) 94vw, max(50vw, 82vh)" alt="22.05.27">
+</main>
+</body>
+</html>
